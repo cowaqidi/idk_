@@ -1,412 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Looli Official Boredom & Missing-Me Test 💘</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<title>Looli’s Fun Zone 💖🎀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+<style>
+/* ---------- GLOBAL STYLE ---------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffb6ec, #a18cd1);
+  color: #333;
+  text-align: center;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top left, #ff9ce3, #6f7cff);
-      color: #111827;
-      overflow: hidden;
-    }
+.hidden { display: none; }
 
-    .floating-emoji {
-      position: fixed;
-      font-size: 30px;
-      opacity: 0.2;
-      animation: float 8s infinite ease-in-out;
-      pointer-events: none;
-    }
+button {
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #ff77c4;
+  color: white;
+  font-size: 17px;
+  margin: 8px;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.07); }
 
-    .floating-emoji:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
-    .floating-emoji:nth-child(2) { top: 70%; left: 10%; animation-delay: 1s; }
-    .floating-emoji:nth-child(3) { top: 20%; right: 8%; animation-delay: 2s; }
-    .floating-emoji:nth-child(4) { bottom: 10%; right: 15%; animation-delay: 3s; }
+/* screens */
+.screen {
+  padding: 40px 20px;
+  min-height: 100vh;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
+/* home hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+@keyframes floatUp {
+  0% { transform: translateY(20px); opacity: 0.2; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
 
-    .card {
-      width: 95%;
-      max-width: 450px;
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 24px;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
-      padding: 24px 22px 28px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+/* catch hearts */
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  background: #ffeaf7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.catchHeart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+}
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(244, 114, 182, 0.12);
-      font-size: 11px;
-      font-weight: 600;
-      color: #db2777;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-    }
+/* runway btn */
+.runaway {
+  position: relative;
+}
 
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
-    }
-
-    h1 {
-      font-size: 24px;
-      margin-bottom: 6px;
-      color: #111827;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 18px;
-    }
-
-    .progress-wrapper {
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      height: 9px;
-      margin-bottom: 16px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #6366f1, #ec4899);
-      transition: width 0.4s ease;
-    }
-
-    .step-label {
-      font-size: 11px;
-      color: #6b7280;
-      margin-bottom: 12px;
-    }
-
-    .bubble {
-      background: #fdf2ff;
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 14px;
-      color: #374151;
-      margin-bottom: 18px;
-      min-height: 40px;
-    }
-
-    .question {
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .answer {
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    .btn-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 14px;
-      cursor: pointer;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
-      user-select: none;
-    }
-
-    .btn-main {
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      color: white;
-      box-shadow: 0 10px 22px rgba(129, 140, 248, 0.55);
-    }
-
-    .btn-main:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: 0 5px 10px rgba(129, 140, 248, 0.4);
-    }
-
-    .btn-ghost {
-      background: white;
-      color: #4b5563;
-      border: 1px solid #e5e7eb;
-    }
-
-    .btn-ghost:active {
-      transform: translateY(1px) scale(0.99);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-    }
-
-    .tiny-text {
-      font-size: 10px;
-      color: #9ca3af;
-      margin-top: 4px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .shake {
-      animation: shake 0.4s;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px); }
-      50% { transform: translateX(4px); }
-      75% { transform: translateX(-2px); }
-    }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 20px 16px 22px;
-        border-radius: 20px;
-      }
-      h1 {
-        font-size: 20px;
-      }
-      .subtitle {
-        font-size: 12px;
-      }
-      button {
-        padding: 8px 14px;
-        font-size: 13px;
-      }
-    }
-  </style>
+</style>
 </head>
 <body>
-  <!-- background emojis -->
-  <div class="floating-emoji">💘</div>
-  <div class="floating-emoji">😴</div>
-  <div class="floating-emoji">🤡</div>
-  <div class="floating-emoji">💌</div>
 
-  <div class="card" id="card">
-    <div class="badge">
-      <span class="badge-dot"></span>
-      <span>For looli only</span>
-    </div>
+<!-- HOME SCREEN -->
+<div id="home" class="screen">
+  <h1 style="font-size:40px; color:white;">💖 Welcome to Looli’s Fun Zone 🎀</h1>
+  <p style="color:#fff; font-size:18px;">Everything here is made just for you.</p>
 
-    <h1>Looli’s Boredom & Missing-Me Test</h1>
-    <p class="subtitle" id="subtitle">
-      Answer honestly. Lying will increase your “missing me” level by 200%. 💅
-    </p>
+  <button onclick="showScreen('ask')">🎀 Ask Looli</button>
+  <button onclick="showScreen('miss')">💘 Do You Miss Me?</button>
+  <button onclick="showScreen('spin')">🎡 Spin the Heart</button>
+  <button onclick="showScreen('catch')">💗 Catch the Hearts</button>
+  <button onclick="showScreen('secret')">🔐 Secret Message</button>
+</div>
 
-    <div class="progress-wrapper">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-    <div class="step-label" id="stepLabel">Step 1 of 5</div>
+<!-- FLOATING HEARTS ON HOME -->
+<script>
+function spawnHearts() {
+  for (let i = 0; i < 12; i++) {
+    let h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerText = ["💖","💘","💕","💗","💞"][Math.floor(Math.random()*5)];
+    h.style.left = Math.random()*90 + "%";
+    h.style.top = "80%";
+    h.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+  }
+}
+spawnHearts();
+setInterval(spawnHearts, 3000);
+</script>
 
-    <div class="bubble" id="bubble">
-      <div class="question" id="question">
-        Be honest, Looli… are you bored or just miss me?
-      </div>
-      <div class="answer" id="answer">
-        It’s okay, this is a safe place for exposing your feelings (a little).
-      </div>
-    </div>
+<!-- ASK LOOLI GAME -->
+<div id="ask" class="screen hidden">
+  <h1>🎀 Ask Looli</h1>
+  <p id="askQuestion" style="font-size:20px;">Click next to start!</p>
 
-    <div class="btn-row" id="btnRow">
-      <button class="btn-main" id="btnMain">
-        I kinda miss you 😶‍🌫️
-      </button>
-      <button class="btn-ghost" id="btnRunaway">
-        No I don’t miss you 🙂
-      </button>
-    </div>
+  <button onclick="nextAsk()">Next 💞</button>
+  <button onclick="showScreen('home')" style="background:#ff9bbf;">🏠 Home</button>
+</div>
 
-    <div class="tiny-text" id="tinyText">
-      *By continuing, you agree that I’m allowed to tease you forever.
-    </div>
-  </div>
+<script>
+let askIndex = 0;
+const askQ = [
+  "Do you think you’re cute? (the answer is yes 😌)",
+  "Do you smile when you see my name?",
+  "Are you bored or do you actually want to talk to me 👀",
+  "Would you hug me for 3 seconds… or 3 hours",
+  "If I stole your hoodie, would you steal it back?",
+  "Do you secretly screenshot our chats?",
+  "Do you get butterflies sometimes? (be honest 😏)"
+];
+function nextAsk() {
+  document.getElementById("askQuestion").innerText = askQ[askIndex];
+  askIndex = (askIndex+1) % askQ.length;
+}
+</script>
 
-  <script>
-    const steps = [
-      {
-        q: "Be honest, Looli… are you bored or just miss me?",
-        a: "It’s okay, this is a safe place for exposing your feelings (a little)."
-      },
-      {
-        q: "How many times today did you open our chat and then close it again?",
-        a: "If it’s more than 2, you officially qualify as “secretly missing me”."
-      },
-      {
-        q: "When you get a notification, do you low-key hope it’s from me?",
-        a: "Blink twice if yes. (Or just click the button, that works too.)"
-      },
-      {
-        q: "Imagine I appear next to you right now with snacks. What’s your reaction?",
-        a: "Options include: scream, hug, steal snacks, or all of the above."
-      },
-      {
-        q: "Last question: are you ready for your official “Looli Report”?",
-        a: "Warning: may contain 78% truth, 22% bullying, 100% you + me energy."
-      }
-    ];
+<!-- DO YOU MISS ME GAME -->
+<div id="miss" class="screen hidden">
+  <h1>💘 Do You Miss Me?</h1>
+  <p style="font-size:18px;">Choose honestly 😌</p>
 
-    const results = [
-      "💖 <b>Official Diagnosis:</b> Looli is not just bored… she is also <b>dangerously missing her favorite person</b> (me).",
-      "📱 <b>Symptoms detected:</b> re-opening our chat, smiling at your screen, and pretending you’re “not waiting for my message”.",
-      "🧠 <b>Brain activity:</b> 40% overthinking, 30% daydreaming, 30% replaying our moments like a Netflix series.",
-      "🏥 <b>Prescription:</b> send me a cute message, maybe a voice note, maybe a pic, maybe all of the above.",
-      "🎁 <b>Bonus treatment:</b> next time you’re “bored”, just say it… I’ll come annoy you properly. 😌"
-    ];
+  <button onclick="finishMiss()" style="font-size:20px;">Yes 😳</button>
 
-    const card = document.getElementById("card");
-    const subtitle = document.getElementById("subtitle");
-    const progressBar = document.getElementById("progressBar");
-    const stepLabel = document.getElementById("stepLabel");
-    const bubble = document.getElementById("bubble");
-    const question = document.getElementById("question");
-    const answer = document.getElementById("answer");
-    const btnRow = document.getElementById("btnRow");
-    const btnMain = document.getElementById("btnMain");
-    const btnRunaway = document.getElementById("btnRunaway");
-    const tinyText = document.getElementById("tinyText");
+  <button id="runBtn" class="runaway" style="background:white; color:#ff77c4;">
+    No 🙂
+  </button>
 
-    let currentStep = 0;
-    let finished = false;
+  <p id="missResult" style="margin-top:20px; font-size:18px; font-weight:bold;"></p>
 
-    function updateUI() {
-      const totalSteps = steps.length;
-      const stepNum = Math.min(currentStep + 1, totalSteps);
-      stepLabel.textContent = `Step ${stepNum} of ${totalSteps}`;
-      const progressPercent = (currentStep / (totalSteps - 1)) * 100;
-      progressBar.style.width = progressPercent + "%";
+  <button onclick="showScreen('home')" style="background:#ff9bbf;">🏠 Home</button>
+</div>
 
-      if (!finished) {
-        question.innerHTML = steps[currentStep].q;
-        answer.innerHTML = steps[currentStep].a;
-      }
-    }
+<script>
+let run = document.getElementById("runBtn");
+run.addEventListener("mouseover", () => {
+  run.style.left = Math.random()*200 - 100 + "px";
+  run.style.top = Math.random()*200 - 100 + "px";
+});
 
-    function showResults() {
-      finished = true;
-      subtitle.innerHTML = "Test complete. Here’s your very serious, very real report, Looli. 👇";
-      bubble.innerHTML = `
-        <div class="question">Looli Report 🧾</div>
-        <div class="answer">
-          ${results.map(line => `<div style="margin-bottom:4px;">${line}</div>`).join("")}
-          <br>
-          <div style="margin-top:6px;font-size:12px;opacity:0.9;">
-            P.S. This website is low-key my way of saying I like you a lot. Don’t expose me. 🙃
-          </div>
-        </div>
-      `;
-      btnRow.innerHTML = "";
+function finishMiss() {
+  document.getElementById("missResult").innerHTML =
+    "I KNEW IT 😌💘<br>Come here let me annoy you.";
+}
+</script>
 
-      const btnAgain = document.createElement("button");
-      btnAgain.className = "btn-main";
-      btnAgain.textContent = "Do the test again 🔁";
-      btnAgain.onclick = () => {
-        currentStep = 0;
-        finished = false;
-        btnRow.innerHTML = "";
-        btnRow.appendChild(btnMain);
-        btnRow.appendChild(btnRunaway);
-        btnRunaway.classList.remove("hidden");
-        subtitle.innerHTML = "Answer honestly. Lying will increase your “missing me” level by 200%. 💅";
-        tinyText.textContent = "*By continuing, you agree that I’m allowed to tease you forever.";
-        btnMain.textContent = "I kinda miss you 😶‍🌫️";
-        btnRunaway.textContent = "No I don’t miss you 🙂";
-        updateUI();
-      };
+<!-- SPIN THE HEART -->
+<div id="spin" class="screen hidden">
+  <h1>🎡 Spin the Heart</h1>
+  <button onclick="spinHeart()" style="font-size:22px;">💖 Spin</button>
 
-      const btnTextMe = document.createElement("button");
-      btnTextMe.className = "btn-ghost";
-      btnTextMe.innerHTML = "Okay fine, I’ll text you 💌";
-      btnTextMe.onclick = () => {
-        card.classList.add("shake");
-        setTimeout(() => card.classList.remove("shake"), 400);
-        tinyText.textContent = "Side effect unlocked: you now owe me a message after this.";
-      };
+  <p id="spinText" style="font-size:22px; margin-top:20px;"></p>
 
-      btnRow.appendChild(btnAgain);
-      btnRow.appendChild(btnTextMe);
-    }
+  <button onclick="showScreen('home')" style="background:#ff9bbf;">🏠 Home</button>
+</div>
 
-    btnMain.addEventListener("click", () => {
-      if (!finished) {
-        if (currentStep < steps.length - 1) {
-          currentStep++;
-          if (currentStep === 1) {
-            btnMain.textContent = "Okay next 👉";
-          } else if (currentStep === steps.length - 1) {
-            btnMain.textContent = "Show my report 🫣";
-          }
-          updateUI();
-        } else {
-          showResults();
-        }
-      }
-    });
+<script>
+const spinLines = [
+  "You’re adorable. Yes, I said it 😌",
+  "You owe me a cuddle.",
+  "Thinking about you is my hobby now.",
+  "Looli + Me = perfect math equation 💞",
+  "You're cuter than you think.",
+  "If missing you was a sport, I’d win gold.",
+  "I hope you smile reading this 🎀"
+];
+function spinHeart() {
+  let r = spinLines[Math.floor(Math.random()*spinLines.length)];
+  document.getElementById("spinText").innerText = r;
+}
+</script>
 
-    // Runaway button (denial mode)
-    btnRunaway.addEventListener("mouseover", () => {
-      if (finished) return;
+<!-- CATCH THE HEARTS GAME -->
+<div id="catch" class="screen hidden">
+  <h1>💗 Catch The Hearts!</h1>
+  <p>Tap the hearts! You have 20 seconds 💘</p>
 
-      const rect = card.getBoundingClientRect();
-      const btnRect = btnRunaway.getBoundingClientRect();
+  <div id="gameArea"></div>
+  <p id="scoreText" style="font-size:20px;">Score: 0</p>
 
-      const maxX = rect.width - btnRect.width - 40;
-      const maxY = rect.height - btnRect.height - 110;
+  <button onclick="startCatch()">Start 💞</button>
+  <button onclick="showScreen('home')" style="background:#ff9bbf;">🏠 Home</button>
+</div>
 
-      const randomX = (Math.random() * maxX) - (btnRect.left - rect.left - 20);
-      const randomY = (Math.random() * maxY) - (btnRect.top - rect.top - 55);
+<script>
+let score = 0;
+let timer;
+function startCatch() {
+  score = 0;
+  document.getElementById("scoreText").innerText = "Score: 0";
+  let area = document.getElementById("gameArea");
+  area.innerHTML = "";
 
-      btnRunaway.style.position = "relative";
-      btnRunaway.style.left = `${randomX}px`;
-      btnRunaway.style.top = `${randomY}px`;
-    });
+  timer = setInterval(() => {
+    let h = document.createElement("div");
+    h.classList.add("catchHeart");
+    h.innerText = "💖";
+    h.style.top = Math.random()*400 + "px";
+    h.style.left = Math.random()*300 + "px";
+    h.onclick = () => {
+      score++;
+      document.getElementById("scoreText").innerText = "Score: " + score;
+      h.remove();
+    };
+    area.appendChild(h);
+  }, 600);
 
-    btnRunaway.addEventListener("click", () => {
-      if (finished) return;
-      tinyText.textContent = "Detecting lies… result: she actually misses me a lot.";
-      card.classList.add("shake");
-      setTimeout(() => card.classList.remove("shake"), 400);
-    });
+  setTimeout(() => {
+    clearInterval(timer);
+    alert("Time's up! You scored " + score + " 💗");
+  }, 20000);
+}
+</script>
 
-    updateUI();
-  </script>
+<!-- SECRET MESSAGE -->
+<div id="secret" class="screen hidden">
+  <h1>🔐 Secret Room</h1>
+  <p style="font-size:18px;">This part is only for you, Looli 💗</p>
+
+  <p style="font-size:20px; margin-top:20px; color:#fff;">
+    I like you.<br>
+    A little too much maybe.<br>
+    But it's fine because you like me too 😌💞
+  </p>
+
+  <button onclick="showScreen('home')" style="background:#ff9bbf;">🏠 Home</button>
+</div>
+
+<!-- SCREEN SWITCH -->
+<script>
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+</script>
+
 </body>
 </html>
-
