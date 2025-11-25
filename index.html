@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Certified Boredom Diagnosis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #ff9ce3, #6f7cff);
+      color: #111827;
+      overflow: hidden;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      font-size: 30px;
+      opacity: 0.2;
+      animation: float 8s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .floating-emoji:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .floating-emoji:nth-child(2) { top: 70%; left: 10%; animation-delay: 1s; }
+    .floating-emoji:nth-child(3) { top: 20%; right: 8%; animation-delay: 2s; }
+    .floating-emoji:nth-child(4) { bottom: 10%; right: 15%; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .card {
+      width: 95%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+      padding: 24px 22px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.12);
+      font-size: 11px;
+      font-weight: 600;
+      color: #4f46e5;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrapper {
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 9px;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      transition: width 0.4s ease;
+    }
+
+    .step-label {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .bubble {
+      background: #f3f4ff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .question {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .answer {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: white;
+      box-shadow: 0 10px 22px rgba(129, 140, 248, 0.55);
+    }
+
+    .btn-main:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 5px 10px rgba(129, 140, 248, 0.4);
+    }
+
+    .btn-ghost {
+      background: white;
+      color: #4b5563;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-ghost:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .tiny-text {
+      font-size: 10px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .runaway {
+      position: relative;
+    }
+
+    .runaway.moving {
+      position: relative;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px 22px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .subtitle {
+        font-size: 12px;
+      }
+      button {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- background emojis -->
+  <div class="floating-emoji">😴</div>
+  <div class="floating-emoji">🤡</div>
+  <div class="floating-emoji">🧠</div>
+  <div class="floating-emoji">🔥</div>
+
+  <div class="card" id="card">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>Live boredom scan</span>
+    </div>
+
+    <h1>Certified Boredom Diagnosis</h1>
+    <p class="subtitle" id="subtitle">
+      Answer honestly. This is 100% <b>not</b> a fake scientific test. 😌
+    </p>
+
+    <div class="progress-wrapper">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="step-label" id="stepLabel">Step 1 of 5</div>
+
+    <div class="bubble" id="bubble">
+      <div class="question" id="question">
+        On a scale from 1 to “staring at the wall”, how bored are you?
+      </div>
+      <div class="answer" id="answer">
+        Don’t overthink it. Bored people can’t anyway.
+      </div>
+    </div>
+
+    <div class="btn-row" id="btnRow">
+      <button class="btn-main" id="btnMain">
+        I'm very bored 🧍
+      </button>
+      <button class="btn-ghost runaway" id="btnRunaway">
+        I'm fine actually 🙂
+      </button>
+    </div>
+
+    <div class="tiny-text" id="tinyText">
+      *By continuing, you agree that the website may gently roast you.
+    </div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        q: "On a scale from 1 to “staring at the wall”, how bored are you?",
+        a: "Don’t overthink it. Bored people can’t anyway.",
+      },
+      {
+        q: "When was the last time you touched grass?",
+        a: "Physical grass, not in Minecraft.",
+      },
+      {
+        q: "How many times today did you open your fridge just to stare?",
+        a: "If it’s more than 3, this is serious.",
+      },
+      {
+        q: "Be honest: did you open this site just to avoid responsibilities?",
+        a: "Homework, studying, answering messages… we see you.",
+      },
+      {
+        q: "Diagnosis ready. Want to see the results?",
+        a: "Warning: the truth might hurt a tiny bit.",
+      }
+    ];
+
+    const results = [
+      "✅ Diagnosis: You are not just bored. You are <b>professionally bored</b>.",
+      "🧠 Mental activity: 4% active, 96% scrolling.",
+      "📱 Recommended treatment: message that one person you miss (yes, that one).",
+      "🏃 Side quest: do 5 push-ups or at least think about doing them.",
+      "🎁 Bonus task: send this website to a friend and share the suffering."
+    ];
+
+    const card = document.getElementById("card");
+    const subtitle = document.getElementById("subtitle");
+    const progressBar = document.getElementById("progressBar");
+    const stepLabel = document.getElementById("stepLabel");
+    const bubble = document.getElementById("bubble");
+    const question = document.getElementById("question");
+    const answer = document.getElementById("answer");
+    const btnRow = document.getElementById("btnRow");
+    const btnMain = document.getElementById("btnMain");
+    const btnRunaway = document.getElementById("btnRunaway");
+    const tinyText = document.getElementById("tinyText");
+
+    let currentStep = 0;
+    let finished = false;
+
+    function updateUI() {
+      const totalSteps = steps.length;
+      const stepNum = Math.min(currentStep + 1, totalSteps);
+      stepLabel.textContent = `Step ${stepNum} of ${totalSteps}`;
+      const progressPercent = (currentStep / (totalSteps - 1)) * 100;
+      progressBar.style.width = progressPercent + "%";
+
+      if (!finished) {
+        question.innerHTML = steps[currentStep].q;
+        answer.innerHTML = steps[currentStep].a;
+      }
+    }
+
+    function showResults() {
+      finished = true;
+      subtitle.innerHTML = "Your boredom has been officially analysed. Results below. 👇";
+      bubble.innerHTML = `
+        <div class="question">Final Report 🧾</div>
+        <div class="answer">
+          ${results.map(line => `<div style="margin-bottom:4px;">${line}</div>`).join("")}
+        </div>
+      `;
+      btnRow.innerHTML = "";
+
+      const btnAgain = document.createElement("button");
+      btnAgain.className = "btn-main";
+      btnAgain.textContent = "Run the test again 🔁";
+      btnAgain.onclick = () => {
+        currentStep = 0;
+        finished = false;
+        btnRow.innerHTML = "";
+        btnRow.appendChild(btnMain);
+        btnRow.appendChild(btnRunaway);
+        btnRunaway.classList.remove("hidden");
+        btnRunaway.style.left = "0px";
+        btnRunaway.style.top = "0px";
+        subtitle.innerHTML = 'Answer honestly. This is 100% <b>not</b> a fake scientific test. 😌';
+        tinyText.textContent = "*By continuing, you agree that the website may gently roast you.";
+        btnMain.textContent = "I'm very bored 🧍";
+        updateUI();
+      };
+
+      const btnShare = document.createElement("button");
+      btnShare.className = "btn-ghost";
+      btnShare.innerHTML = "Send to a bored friend 📤";
+      btnShare.onclick = () => {
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 400);
+        tinyText.textContent = "If a friend opens this, you both have the same disease.";
+      };
+
+      btnRow.appendChild(btnAgain);
+      btnRow.appendChild(btnShare);
+    }
+
+    btnMain.addEventListener("click", () => {
+      if (!finished) {
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          if (currentStep === 1) {
+            btnMain.textContent = "Okay next 👉";
+          } else if (currentStep === steps.length - 1) {
+            btnMain.textContent = "Show my diagnosis 🫣";
+          }
+          updateUI();
+        } else {
+          showResults();
+        }
+      }
+    });
+
+    // runaway / “I’m fine actually”
+    btnRunaway.addEventListener("mouseover", () => {
+      if (finished) return;
+      const rect = card.getBoundingClientRect();
+      const btnRect = btnRunaway.getBoundingClientRect();
+
+      const maxX = rect.width - btnRect.width - 20;
+      const maxY = rect.height - btnRect.height - 80;
+
+      const randomX = Math.random() * maxX - (btnRect.left - rect.left);
+      const randomY = Math.random() * maxY - (btnRect.top - rect.top);
+
+      btnRunaway.style.position = "relative";
+      btnRunaway.style.left = `${randomX}px`;
+      btnRunaway.style.top = `${randomY}px`;
+    });
+
+    btnRunaway.addEventListener("click", () => {
+      if (finished) return;
+      tinyText.textContent = "Denial detected. Extra boredom confirmed.";
+      card.classList.add("shake");
+      setTimeout(() => card.classList.remove("shake"), 400);
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
